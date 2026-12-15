@@ -1,0 +1,91 @@
+{
+  "_about": "EQ-SANS planning numbers used by the scripts of this skill. Every number carries where it came from: 'owner' = stated by the EQ-SANS instrument scientist (2026-12-14), 'qplan' = computed with the beamline's Q-range planner formulas from its configuration files, 'survey' = median over the 40 most recent experiments in ONCat (2026-12-14), 'inferred' = filled in from the neighbouring numbers and to be replaced when a better value exists.",
+  "version": "0.1",
+  "beam": {
+    "pc_per_hour_at_2mw": 5.0,
+    "planning_power_mw": 1.8,
+    "source": "owner",
+    "note": "Proton charge (pc) is what a run is counted to. At 2 MW about 5 pc accumulate per hour; the rate is taken as proportional to power. Days are computed at planning_power_mw."
+  },
+  "overheads": {
+    "configuration_change_min": 10,
+    "temperature_equilibration_min": 30,
+    "temperature_equilibration_min_floor": 15,
+    "rack_change_min": 15,
+    "buffer_hours": 2,
+    "source": "owner",
+    "note": "Buffer is 1 to 2 hours per experiment; 2 is used. Temperature equilibration applies at every temperature set point."
+  },
+  "sample_defaults": {
+    "_about": "Starting points for the per-sample items that Confirm Proposals requires. They are defaults the instrument scientist uses, to be shown to the user, not answers. Hazards have no default: read the composition.",
+    "mass_g": { "sans": 1, "sans_usual_range": [   0.5,   1 ], "rheosans": 10, "source": "owner", "note": "Mass of one sample. A series entered as one IPTS row still gives the mass of one member." },
+    "disposition": { "value": "Dispose of as Radioactive Waste", "alternative": "Ship to the User’s requested destination", "source": "owner" },
+    "container_by_path_length_mm": { "1": "Banjo Cell 01", "2": "Banjo Cell 02", "5": "Banjo Cell 05", "10": "Banjo Cell 10", "default_path_length_mm": 1, "source": "owner", "note": "The number in the name is the path length in mm. For a proposal, plan every sample of the same kind in 1 mm cells; choosing 2 mm for dilute samples is a refinement left for later." },
+    "exposed_to_beam_before": { "value": false, "source": "owner" }
+  },
+  "holders": {
+    "_about": "Sample holders one loading can use. 'owner' = stated by the instrument scientist; 'esac' = from the knowledge base of the beamline's script assistant, written by the instrument team, not yet re-confirmed for this skill.",
+    "banjo_rack": { "positions": 15, "label": "banjo cell rack", "script_rack": "banjo", "cells": "quartz banjo cells", "for": "liquids and solutions", "temperature_control": true, "temperature_c": [   10,   60 ], "container": "Banjo Cell 01", "source": {   "positions": "owner",   "temperature_c": "esac" } },
+    "ti_rack": { "positions": 10, "label": "titanium cell rack", "script_rack": "ti", "cells": "demountable titanium cells", "for": "powders, gels, pastes and other samples that cannot be filled into a banjo cell", "temperature_control": true, "temperature_c": [   10,   60 ], "container": "Titanium Cell", "source": {   "for": "owner",   "positions": "esac",   "temperature_c": "esac" } },
+    "peltier": { "positions": 12, "label": "Peltier block", "script_rack": "peltier", "cells": "quartz banjo cells", "for": "liquids and solutions over a wide temperature range", "temperature_control": true, "temperature_c": [   -10,   125 ], "container": "Banjo Cell 01", "note": "Set points of 80 C and above need the chiller at 60 C; the run script adds that step.", "source": {   "positions": "owner",   "temperature_c": "esac" } },
+    "tumbler": { "positions": 6, "label": "tumbler (rotating holder)", "script_rack": "tumbler", "cells": "rotating cells", "for": "samples that settle or cream during the measurement", "temperature_control": false, "temperature_c": null, "container": null, "source": {   "positions": "esac",   "for": "esac" } }
+  },
+  "calibration": {
+    "_about": "At the start of an experiment every configuration needs an empty-beam run, the Porasil standard and the empty cell. Empty beam is one transmission run. Porasil scattering never needs more than 0.3 pc in any configuration. The empty cell is counted like a sample of medium strength. Transmission charge depends on the configuration only, not on the sample. Porasil and the empty cell each take a holder position in the first loading and the empty beam uses an open position: three positions.",
+    "per_configuration": [ {   "name": "empty beam",   "scattering": null,   "transmission": true }, {   "name": "Porasil standard",   "scattering_pc": 0.3,   "transmission": true }, {   "name": "empty cell",   "scattering": "medium",   "transmission": true }
+    ],
+    "holder_positions_first_loading": 3,
+    "source": "owner"
+  },
+  "configurations": [
+    { "id": "1.3m_2.5A", "beamline_config": "conf_1300mm_2p5A_60Hz", "sdd_m": 1.3, "wl_min": 2.5, "wl_max": 6.78, "frequency_hz": 60, "q_min": 0.021, "q_max": 0.96, "q_max_corner": 1.3, "use": "common", "purpose": "high Q", "source": "qplan" },
+    { "id": "1.3m_1A", "beamline_config": "conf_1300mm_1p0A_60Hz", "sdd_m": 1.3, "wl_min": 1.0, "wl_max": 5.28, "frequency_hz": 60, "q_min": 0.028, "q_max": 2.4, "q_max_corner": 3.2, "use": "occasional", "purpose": "highest Q", "source": "qplan" },
+    { "id": "2.5m_2.5A", "beamline_config": "conf_2500mm_2p5A_60Hz", "sdd_m": 2.5, "wl_min": 2.5, "wl_max": 6.47, "frequency_hz": 60, "q_min": 0.012, "q_max": 0.52, "q_max_corner": 0.73, "use": "common", "purpose": "high to intermediate Q", "source": "qplan" },
+    { "id": "4m_2.5A", "beamline_config": "conf_4000mm_2p5A_60Hz", "sdd_m": 4.0, "wl_min": 2.5, "wl_max": 6.14, "frequency_hz": 60, "q_min": 0.0077, "q_max": 0.33, "q_max_corner": 0.46, "use": "common", "purpose": "intermediate Q", "source": "qplan" },
+    { "id": "4m_10A", "beamline_config": "conf_4000mm_10p0A_60Hz", "sdd_m": 4.0, "wl_min": 10.0, "wl_max": 13.64, "frequency_hz": 60, "q_min": 0.0035, "q_max": 0.082, "q_max_corner": 0.116, "use": "common", "purpose": "low Q", "source": "qplan" },
+    { "id": "4m_2.5A_30Hz", "beamline_config": "conf_4000mm_2p5A_30Hz", "sdd_m": 4.0, "wl_min": 2.5, "wl_max": 6.14, "wl2_min": 9.78, "wl2_max": 13.42, "frequency_hz": 30, "q_min": 0.0035, "q_max": 0.33, "q_max_corner": 0.46, "use": "rare", "purpose": "wide Q in one setting (frame skipping), for in situ and operando work where the configuration cannot be changed", "source": "qplan" },
+    { "id": "8m_8A", "beamline_config": null, "sdd_m": 8.0, "wl_min": 8.0, "wl_max": 10.98, "frequency_hz": 60, "q_min": 0.0021, "q_max": 0.052, "q_max_corner": 0.073, "use": "common", "purpose": "lowest Q", "source": "qplan" },
+    { "id": "8m_10A", "beamline_config": "conf_8000mm_10p0A_60Hz", "sdd_m": 8.0, "wl_min": 10.0, "wl_max": 12.98, "frequency_hz": 60, "q_min": 0.0018, "q_max": 0.041, "q_max_corner": 0.058, "use": "common", "purpose": "lowest Q", "source": "qplan" },
+    { "id": "8m_12A", "beamline_config": "conf_8000mm_12p0A_60Hz", "sdd_m": 8.0, "wl_min": 12.0, "wl_max": 14.98, "frequency_hz": 60, "q_min": 0.0016, "q_max": 0.035, "q_max_corner": 0.049, "use": "common", "purpose": "lowest Q", "source": "qplan" },
+    { "id": "9m_15A", "beamline_config": "conf_9000mm_15p0A_60Hz", "sdd_m": 9.0, "wl_min": 15.0, "wl_max": 17.85, "frequency_hz": 60, "q_min": 0.0018, "q_max": 0.025, "q_max_corner": 0.035, "use": "common", "purpose": "lowest Q", "source": "qplan" }
+  ],
+  "scattering_pc": {
+    "_about": "Proton charge for one scattering run of one sample, by scattering strength. 'medium' is the typical value of past experiments; 'strong' and 'weak' move it to the short and long side. 'very_weak' (searching for a very small signal) is never chosen by the agent: the user states it and the instrument scientist should be consulted.",
+    "1.3m_2.5A": { "strong": [   0.25,   "owner" ], "medium": [   1.3,   "survey" ], "weak": [   2.5,   "owner" ] },
+    "1.3m_1A": { "strong": [   1.1,   "survey" ], "medium": [   1.6,   "survey" ], "weak": [   2.5,   "inferred" ] },
+    "2.5m_2.5A": { "strong": [   0.25,   "owner" ], "medium": [   0.9,   "survey" ], "weak": [   2.5,   "owner" ] },
+    "4m_2.5A": { "strong": [   0.5,   "survey" ], "medium": [   1.0,   "owner" ], "weak": [   2.1,   "survey" ] },
+    "4m_10A": { "strong": [   0.8,   "owner" ], "medium": [   1.7,   "survey" ], "weak": [   5.0,   "owner" ] },
+    "4m_2.5A_30Hz": { "strong": [   2.2,   "survey" ], "medium": [   2.2,   "survey" ], "weak": [   4.5,   "survey" ] },
+    "8m_8A": { "strong": [   2.0,   "inferred" ], "medium": [   3.0,   "inferred" ], "weak": [   4.0,   "inferred" ] },
+    "8m_10A": { "strong": [   2.0,   "owner" ], "medium": [   3.0,   "survey" ], "weak": [   4.0,   "owner" ] },
+    "8m_12A": { "strong": [   2.0,   "inferred" ], "medium": [   3.0,   "inferred" ], "weak": [   4.0,   "inferred" ] },
+    "9m_15A": { "strong": [   1.6,   "survey" ], "medium": [   1.8,   "survey" ], "weak": [   2.8,   "survey" ] },
+    "very_weak_pc": [ 20.0, "owner"
+    ]
+  },
+  "transmission_pc": {
+    "_about": "Proton charge for one transmission run. At 10 A and longer the transmission is measured either with the Cd slit or with the 5 mm slit, which needs far less charge.",
+    "1.3m_2.5A": [ 0.15, "owner"
+    ],
+    "1.3m_1A": [ 0.2, "survey"
+    ],
+    "2.5m_2.5A": [ 0.15, "owner"
+    ],
+    "4m_2.5A": [ 0.15, "owner"
+    ],
+    "4m_10A": [ 0.25, "owner"
+    ],
+    "4m_2.5A_30Hz": [ 0.64, "survey"
+    ],
+    "8m_8A": [ 0.25, "inferred"
+    ],
+    "8m_10A": [ 0.25, "owner"
+    ],
+    "8m_12A": [ 0.25, "inferred"
+    ],
+    "9m_15A": [ 0.3, "survey"
+    ],
+    "with_5mm_slit": { "4m_10A": [   0.01,   "owner" ], "8m_10A": [   0.01,   "owner" ] }
+  }
+}

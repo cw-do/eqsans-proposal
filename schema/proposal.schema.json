@@ -1,0 +1,1546 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eqsans-proposal/proposal.schema.json",
+  "title": "EQ-SANS proposal",
+  "description": "One structured proposal: everything the IPTS submission form asks, the Statement of Research, and the experiment plan (configurations, samples, measurements) that the form has no place for. validate.py checks a file against this schema and then checks completeness and consistency.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "proposal",
+    "instruments",
+    "funding",
+    "sample_environment",
+    "samples",
+    "safety",
+    "other_resources",
+    "team",
+    "publications",
+    "narrative",
+    "plan",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "0.1"
+      ]
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "created": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "source_documents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "required": [
+        "title",
+        "type",
+        "policy"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Calibration and Machine Physics",
+            "Collaborative Development",
+            "Discretionary Time",
+            "General User",
+            "Instrument Commissioning",
+            "Mail In",
+            "Programmatic",
+            "Proof-of-Principle",
+            "Sample Alignment"
+          ]
+        },
+        "discretionary_category": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "Development of new capabilities and techniques",
+            "Industrial Applications Program",
+            "NSD Science Initiatives",
+            "NScD staff/post-doctoral/graduate student development",
+            "Strategic partnerships and program development",
+            null
+          ]
+        },
+        "related_proposals": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "policy": {
+          "type": "object",
+          "description": "The yes/no policy questions of General Information. null means not yet answered.",
+          "required": [
+            "industry_affiliation",
+            "fundamental_research",
+            "intend_to_publish",
+            "publication_restriction",
+            "restricted_organization_collaboration",
+            "nuclear_fuel_cycle",
+            "nuclear_material",
+            "student_thesis",
+            "resubmission",
+            "continuing_work"
+          ],
+          "properties": {
+            "industry_affiliation": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "fundamental_research": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "intend_to_publish": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "publication_restriction": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "publication_restriction_comment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 2000
+            },
+            "restricted_organization_collaboration": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "staff_collaboration": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "nuclear_fuel_cycle": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "nuclear_material": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "student_thesis": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "thesis_comment": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 4000
+            },
+            "resubmission": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "continuing_work": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "samples_available": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "Mail In only."
+            }
+          }
+        }
+      }
+    },
+    "instruments": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 3,
+      "description": "First entry is the main instrument. IPTS takes up to three.",
+      "items": {
+        "type": "object",
+        "required": [
+          "facility",
+          "instrument",
+          "days_requested"
+        ],
+        "properties": {
+          "facility": {
+            "type": "string",
+            "enum": [
+              "Spallation Neutron Source",
+              "High Flux Isotope Reactor"
+            ]
+          },
+          "instrument": {
+            "type": "string"
+          },
+          "run_cycle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "days_requested": {
+            "type": "number",
+            "minimum": 0
+          },
+          "days_justification": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "instrument_scientist_contacted": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Name, or null for 'No Instrument Scientist Contacted'."
+          },
+          "reason_additional": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 999,
+            "description": "For the second and third instrument: why it is needed."
+          }
+        }
+      }
+    },
+    "instrument_options": {
+      "type": "object",
+      "properties": {
+        "rheometer": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "alternative_sans_instrument": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "No Alternative Instrument",
+            "CG-2 GP-SANS",
+            "CG-3 Bio-SANS",
+            null
+          ]
+        },
+        "bio_deuteration_assistance": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sans_complements_usans": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "funding": {
+      "type": "object",
+      "required": [
+        "sources",
+        "research_areas"
+      ],
+      "properties": {
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "DOE Office of Biological and Environmental Research",
+              "DOE, Office of Basic Energy Sciences",
+              "DOE-OTHER (includes LDRD)",
+              "Department of Defense",
+              "Foreign",
+              "Homeland Security",
+              "Industry",
+              "National Aeronautics and Space Administration",
+              "National Institutes of Health",
+              "National Nuclear Security Administration",
+              "National Science Foundation",
+              "Other U.S. Government",
+              "United States Department of Agriculture",
+              "Other"
+            ]
+          }
+        },
+        "other_comment": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "research_areas": {
+          "type": "array",
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": [
+              "category",
+              "subcategory"
+            ],
+            "properties": {
+              "category": {
+                "type": "string"
+              },
+              "subcategory": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sample_environment": {
+      "type": "object",
+      "required": [
+        "temperature_min",
+        "temperature_max",
+        "temperature_unit",
+        "magnetic_field",
+        "high_pressure",
+        "gas_environment",
+        "user_equipment",
+        "research_description"
+      ],
+      "properties": {
+        "temperature_min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "temperature_max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "temperature_unit": {
+          "type": "string",
+          "enum": [
+            "Celsius",
+            "Kelvin"
+          ]
+        },
+        "magnetic_field": {
+          "type": "object",
+          "required": [
+            "required"
+          ],
+          "properties": {
+            "required": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "max_tesla": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "orientation": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Vertical",
+                "Horizontal",
+                "Both",
+                null
+              ]
+            }
+          }
+        },
+        "high_pressure": {
+          "type": "object",
+          "required": [
+            "required"
+          ],
+          "properties": {
+            "required": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "Gigapascal",
+                "Kilobar",
+                "ton",
+                null
+              ]
+            }
+          }
+        },
+        "gas_environment": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "user_equipment": {
+          "type": "object",
+          "required": [
+            "bringing"
+          ],
+          "properties": {
+            "bringing": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 4000
+            }
+          }
+        },
+        "research_description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 4000,
+          "description": "IPTS 'Research Description': cells, holders, what will be done."
+        },
+        "eqsans_setup": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The EQ-SANS sample environment to be used, in the beamline's words (for example banjo cell rack, Peltier block, rheometer, tensile stage)."
+        }
+      }
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "short_name",
+          "name",
+          "formula",
+          "description",
+          "form",
+          "special_requirements",
+          "role"
+        ],
+        "properties": {
+          "short_name": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{0,15}$",
+            "description": "Name used in run titles and scripts. Lower case letters, digits, underscore; at most 16 characters; unique."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "formula": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000,
+            "description": "IPTS 'Molecular Formula': the whole composition, solvent and buffer included."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 2000
+          },
+          "form": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "None",
+                "Nanomaterials",
+                "Polycrystal",
+                "Polymer",
+                "Powder",
+                "Single Crystal",
+                "Soil",
+                "Thin Film",
+                "Liquid",
+                "Gas"
+              ]
+            }
+          },
+          "special_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "None",
+                "Extremely fragile",
+                "Open under low ppm O2/H2O",
+                "Store at -20C",
+                "Store at -80C",
+                "Store at 4C",
+                "Store in desiccator",
+                "Store in helium glove box",
+                "Store in nitrogen dry box",
+                "Store under vacuum"
+              ]
+            }
+          },
+          "cas_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "density_g_cm3": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mass": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Required (it is required when the approved proposal is confirmed). For a solution: the mass of the whole sample in its cell."
+          },
+          "mass_unit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Gram",
+              "Kilogram",
+              "Microgram",
+              "Milligram",
+              null
+            ]
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "description": "IPTS 'Total Number of this Sample'."
+          },
+          "ipts_group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Samples sharing this value are entered in IPTS as one sample row with count = number of members. Leave null to enter the sample on its own."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "sample",
+              "background",
+              "empty_cell",
+              "standard"
+            ],
+            "description": "background = solvent or matrix blank measured for subtraction."
+          },
+          "scattering_strength": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "strong",
+              "medium",
+              "weak",
+              "very_weak",
+              null
+            ]
+          },
+          "strength_basis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why that strength: contrast, concentration, size, thickness."
+          },
+          "solvent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "concentration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "thickness_mm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cell": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confirmation": {
+            "type": "object",
+            "description": "What Confirm Proposals asks per sample after approval. Required here so that confirmation needs nothing new. hazards is a safety answer: the user confirms it.",
+            "required": [
+              "disposition",
+              "container",
+              "hazards",
+              "exposed_to_beam_before"
+            ],
+            "properties": {
+              "disposition": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "Dispose of as Radioactive Waste",
+                  "Ship to the User’s requested destination",
+                  null
+                ]
+              },
+              "container": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "27mm Flange Sample Can, 0.25\" ID",
+                  "27mm Flange Sample Can, 0.375\" ID",
+                  "27mm Flange Sample Can, 0.5\" ID",
+                  "27mm Flange Sample Can, 0.625\" ID",
+                  "Al Foil Sachet",
+                  "Al can, Cu lid",
+                  "Aluminum Flat Plate Cell",
+                  "Aluminum Mount",
+                  "Aluminum Pac Can, Copper",
+                  "Aluminum Sample Can",
+                  "Bag",
+                  "Banjo Cell 01",
+                  "Banjo Cell 02",
+                  "Banjo Cell 05",
+                  "Banjo Cell 10",
+                  "Cadmium Foil Mount",
+                  "Copper Lid Aluminum Can",
+                  "Copper Sample Can",
+                  "Crystal Cap",
+                  "Crystal Tray",
+                  "CuBe Pressure Cell",
+                  "Cylinder",
+                  "Flat Plate Cell 0.1",
+                  "Flat Plate Cell 0.5",
+                  "Flat Plate Cell 1.0",
+                  "Flat Plate Cell 2.0",
+                  "Flat Plate Cell 4.0",
+                  "Flat Plate Cell 6.0",
+                  "Flow Cell",
+                  "Fluroware",
+                  "Foil Seal Annular Can",
+                  "Foil Seal Annular Can Lid",
+                  "Glass Container",
+                  "Med Cu 04",
+                  "Med Cu 06",
+                  "Med Cu 08",
+                  "Membrane Case",
+                  "NIST 06",
+                  "NIST 08",
+                  "NIST 10",
+                  "NIST 10 Long",
+                  "NMR Tube 05",
+                  "NONE",
+                  "Niobium Cells",
+                  "Other",
+                  "PAC03",
+                  "PAC06",
+                  "PAC08",
+                  "PAC10",
+                  "PAC10 with Insert",
+                  "Petri Dish",
+                  "Plastic Container",
+                  "Powder Cell",
+                  "Pressure Cell",
+                  "Quartz Basket",
+                  "Quartz Cuvette not banjo",
+                  "Quartz Tube 02",
+                  "Quartz Tube 03",
+                  "Quartz Tube 05",
+                  "Standard Al04",
+                  "Standard Al06",
+                  "Standard Al08",
+                  "Standard Al15",
+                  "Standard Cu04",
+                  "Standard Cu06",
+                  "Standard Cu08",
+                  "Standard Cu15",
+                  "TipTop Al04",
+                  "TipTop Al06",
+                  "TipTop Al08",
+                  "TipTop Cu04",
+                  "TipTop Cu06",
+                  "TipTop Cu08",
+                  "Titanium Cell",
+                  "V Can, Cu Lid",
+                  "Vanadium Sample Can",
+                  null
+                ]
+              },
+              "hazards": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Acute Toxin",
+                    "Beryllium or Beryllium Compound",
+                    "Biological Material",
+                    "Carcinogen",
+                    "Combustible / Flammable",
+                    "Compressed Gas",
+                    "Corrosive",
+                    "Explosive",
+                    "Irritant",
+                    "Organic Peroxide / Self-Heating / Self-Reactive",
+                    "Oxidizer",
+                    "Pyrophoric (spontaneously ignites in air)",
+                    "Radioactive: The sample contains materials like depleted uranium or actinides BEFORE beam exposure at ORNL",
+                    "Reproductive Toxin",
+                    "Respiratory Sensitizer",
+                    "Skin Sensitizer",
+                    "Unbound Engineered Nanomaterial (a dimension between 1 and 100-nm)",
+                    "Water-Reactive",
+                    "Other",
+                    "None"
+                  ]
+                }
+              },
+              "exposed_to_beam_before": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          },
+          "contrast": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Neutron contrast of the sample, from scripts/sld.py. SLDs in 1e-6 1/A^2. Not needed for backgrounds and empty cells.",
+            "properties": {
+              "scatterer": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What scatters: the particle, micelle core, polymer coil, pore."
+              },
+              "sld_scatterer": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "medium": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What it is seen against: solvent, matrix."
+              },
+              "sld_medium": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "delta": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "sld_scatterer minus sld_medium."
+              },
+              "assumptions": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Densities, deuteration level, exchange of labile hydrogens, hydration."
+              }
+            }
+          }
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": [
+        "answers"
+      ],
+      "properties": {
+        "answers": {
+          "type": "object",
+          "description": "The twelve yes/no questions of the Safety page. Every one must be confirmed by the user, whatever the agent inferred.",
+          "required": [
+            "biological",
+            "radioactive_elements",
+            "atomic_number_gt_82",
+            "gadolinium_gt_100mg",
+            "electrical_equipment",
+            "explosive",
+            "pressure_system",
+            "additional_chemicals",
+            "class_3b_4_laser",
+            "beryllium",
+            "hazardous_compressed_gas",
+            "dea_controlled"
+          ],
+          "properties": {
+            "biological": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "radioactive_elements": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "atomic_number_gt_82": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "gadolinium_gt_100mg": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "electrical_equipment": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "explosive": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "pressure_system": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "additional_chemicals": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "class_3b_4_laser": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "beryllium": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "hazardous_compressed_gas": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "dea_controlled": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            }
+          }
+        },
+        "details": {
+          "type": "object",
+          "description": "Free text asked when an answer is yes, keyed like 'answers'."
+        },
+        "chemicals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "state"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 50
+              },
+              "amount": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 25
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "Gram",
+                  "Killogram",
+                  "Liter",
+                  "MilliLiter",
+                  null
+                ]
+              },
+              "hazards": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "Gas",
+                  "Liquid",
+                  "Solid"
+                ]
+              },
+              "ppe": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "glove_material": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Things in the science text that bear on safety and that the user should look at (for example unbound nanomaterial)."
+        }
+      }
+    },
+    "other_resources": {
+      "type": "object",
+      "required": [
+        "cnms_characterization",
+        "cnms_deuteration"
+      ],
+      "properties": {
+        "cnms_characterization": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "cnms_deuteration": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "deuteration_comment": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "team": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "first_name",
+          "last_name",
+          "role"
+        ],
+        "properties": {
+          "first_name": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "last_name": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 50
+          },
+          "institution": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "institution_role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Assistant Professor",
+              "Graduate Student",
+              "Other",
+              "Post-Doctoral Research Associate",
+              "Professional Staff",
+              "Professor",
+              "Research Scientist",
+              "Retired",
+              "Self-Employed",
+              "Undergraduate Student",
+              null
+            ]
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "PI",
+              "Experiment Lead",
+              "Editor",
+              "Viewer"
+            ]
+          },
+          "new_user": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "publications": {
+      "type": "object",
+      "required": [
+        "none"
+      ],
+      "description": "Previous HFIR/SNS publications of the team. Either items, or none = true.",
+      "properties": {
+        "none": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "citation"
+            ],
+            "properties": {
+              "citation": {
+                "type": "string"
+              },
+              "doi": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "narrative": {
+      "type": "object",
+      "required": [
+        "abstract",
+        "scientific_importance",
+        "preliminary_work",
+        "choice_of_instrument",
+        "experiment_plan",
+        "data_analysis_outcomes",
+        "safety_considerations",
+        "references"
+      ],
+      "description": "The Statement of Research, in the sections of the IPTS template, and the abstract. Text may use **bold**, *italic*, ^superscript^ and ~subscript~; reference marks are [n].",
+      "properties": {
+        "abstract": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 2000
+        },
+        "scientific_importance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preliminary_work": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "choice_of_instrument": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "experiment_plan": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_analysis_outcomes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "safety_considerations": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "n",
+              "citation"
+            ],
+            "properties": {
+              "n": {
+                "type": "integer"
+              },
+              "citation": {
+                "type": "string"
+              },
+              "doi": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "verified": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "true when the agent or the user checked that the reference exists as cited."
+              }
+            }
+          }
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "file",
+              "caption",
+              "section"
+            ],
+            "properties": {
+              "file": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "width_fraction": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "q_range_needed",
+        "configurations",
+        "blocks"
+      ],
+      "description": "The EQ-SANS experiment plan. estimate_time.py turns it into a time table and a number of days.",
+      "properties": {
+        "q_range_needed": {
+          "type": "object",
+          "required": [
+            "q_min",
+            "q_max",
+            "basis"
+          ],
+          "properties": {
+            "q_min": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "q_max": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "basis": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The length scales behind the Q range."
+            }
+          }
+        },
+        "configurations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "description": "A configuration id of data/eqsans.json, for example 4m_2.5A."
+          }
+        },
+        "transmission_slit_5mm": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Measure the 10 A transmissions with the 5 mm slit instead of the Cd slit."
+        },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "description": "One block is one loading of the sample holder: its samples are measured at every listed temperature in every listed configuration.",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "samples",
+              "configurations"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "description": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "holder": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "A holder id of data/eqsans.json (banjo_rack, ti_rack, peltier, tumbler) when one of those is used; the number of samples is then checked against its positions. null for other set-ups (rheometer, tensile stage, user cell)."
+              },
+              "samples": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "configurations": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              },
+              "temperatures_c": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "description": "Set points. Empty means ambient without temperature control."
+              },
+              "transmission": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "false to skip transmission runs in this block; default true."
+              },
+              "repeats": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1,
+                "description": "Scattering runs per sample and condition, for time-resolved or repeated measurements; default 1."
+              },
+              "scattering_pc": {
+                "type": "object",
+                "description": "Overrides of the charge per scattering run, keyed 'short_name@configuration' or '*@configuration'. Each needs a reason in 'pc_basis'."
+              },
+              "pc_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "extra_hours": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "hours",
+              "reason"
+            ],
+            "properties": {
+              "hours": {
+                "type": "number"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Time that is not a counted run: setting up a rheometer or tensile stage, alignment."
+        },
+        "feasibility_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Warnings the agent raised and how they were settled."
+        }
+      }
+    },
+    "time_budget": {
+      "type": "object",
+      "description": "Written by estimate_time.py; never by hand."
+    },
+    "provenance": {
+      "type": "object",
+      "description": "For a field path such as 'plan.configurations' or 'samples[nd05].thickness_mm': where the value came from. Paths without an entry are taken as given by the user.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "user",
+              "document",
+              "inferred",
+              "default"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              null
+            ]
+          },
+          "evidence": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confirmed": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "true once the user has seen and accepted an inferred or default value."
+          }
+        }
+      }
+    },
+    "open_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "question"
+        ],
+        "properties": {
+          "field": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "What still has to be asked. Empty in a finished proposal."
+    },
+    "run_scripts": {
+      "type": "array",
+      "description": "Written by make_script.py --write; never by hand. One entry per loading of the holder.",
+      "items": {
+        "type": "object",
+        "required": [
+          "block"
+        ],
+        "properties": {
+          "block": {
+            "type": "string"
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "script": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

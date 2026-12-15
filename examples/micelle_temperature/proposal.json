@@ -1,0 +1,984 @@
+{
+  "schema_version": "0.1",
+  "meta": {
+    "created": "2026-12-14",
+    "tool": "written by hand as a test fixture",
+    "source_documents": []
+  },
+  "proposal": {
+    "title": "Temperature-Driven Micellization and Ordering of a PEO-PPO-PEO Triblock Copolymer in Salt Solutions",
+    "type": "General User",
+    "discretionary_category": null,
+    "related_proposals": [],
+    "policy": {
+      "industry_affiliation": false,
+      "fundamental_research": true,
+      "intend_to_publish": true,
+      "publication_restriction": false,
+      "publication_restriction_comment": null,
+      "restricted_organization_collaboration": false,
+      "staff_collaboration": false,
+      "nuclear_fuel_cycle": false,
+      "nuclear_material": false,
+      "student_thesis": true,
+      "thesis_comment": "The measurements form the structural chapter of the doctoral thesis of R. Sample on salt effects in block copolymer self-assembly. No earlier neutron work exists for this system; laboratory SAXS and rheology are complete.",
+      "resubmission": false,
+      "continuing_work": false
+    }
+  },
+  "instruments": [
+    {
+      "facility": "Spallation Neutron Source",
+      "instrument": "BL-6 EQ-SANS",
+      "run_cycle": "SNS 2027-B 01-JUL-2027 to 31-DEC-2027",
+      "days_requested": 3,
+      "days_justification": "Two loadings of the Peltier block (9 and 6 samples), four temperatures, two configurations: 55 h including the calibration runs, changes and buffer.",
+      "instrument_scientist_contacted": null,
+      "reason_additional": null
+    }
+  ],
+  "instrument_options": {
+    "rheometer": false,
+    "alternative_sans_instrument": "CG-2 GP-SANS",
+    "bio_deuteration_assistance": false,
+    "sans_complements_usans": null
+  },
+  "funding": {
+    "sources": [
+      "National Science Foundation"
+    ],
+    "other_comment": null,
+    "research_areas": [
+      {
+        "category": "Polymer Science",
+        "subcategory": "Soft Matter and Polymers"
+      }
+    ]
+  },
+  "sample_environment": {
+    "temperature_min": 10,
+    "temperature_max": 55,
+    "temperature_unit": "Celsius",
+    "magnetic_field": {
+      "required": false,
+      "max_tesla": null,
+      "orientation": null
+    },
+    "high_pressure": {
+      "required": false,
+      "max": null,
+      "unit": null
+    },
+    "gas_environment": false,
+    "user_equipment": {
+      "bringing": false,
+      "description": null
+    },
+    "research_description": "Aqueous (D2O) solutions of a PEO-PPO-PEO triblock copolymer with and without NaCl, in 1 mm quartz banjo cells on the Peltier block. Each loading is measured at 10, 25, 40 and 55 C in two instrument configurations. No gas environment and no user equipment.",
+    "eqsans_setup": "Peltier block with 1 mm banjo cells"
+  },
+  "samples": [
+    {
+      "short_name": "p5_s0",
+      "name": "5 wt% copolymer in D2O",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O",
+      "description": "5 wt% PEO-PPO-PEO triblock copolymer in D2O, no salt.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "strong",
+      "strength_basis": "Micelles of a hydrogenated polymer in D2O at 5 wt%: high contrast and concentration.",
+      "solvent": "D2O",
+      "concentration": "5 wt%",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p5_s05",
+      "name": "5 wt% copolymer in D2O, 0.5 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "5 wt% copolymer in D2O with 0.5 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "strong",
+      "strength_basis": "As the salt-free 5 wt% solution.",
+      "solvent": "D2O",
+      "concentration": "5 wt%, 0.5 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p5_s10",
+      "name": "5 wt% copolymer in D2O, 1.0 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "5 wt% copolymer in D2O with 1.0 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "strong",
+      "strength_basis": "As the salt-free 5 wt% solution.",
+      "solvent": "D2O",
+      "concentration": "5 wt%, 1.0 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p1_s0",
+      "name": "1 wt% copolymer in D2O",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O",
+      "description": "1 wt% copolymer in D2O, no salt.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "medium",
+      "strength_basis": "1 wt% in D2O: micelles above the critical temperature, unimers below.",
+      "solvent": "D2O",
+      "concentration": "1 wt%",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p1_s05",
+      "name": "1 wt% copolymer in D2O, 0.5 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "1 wt% copolymer in D2O with 0.5 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "medium",
+      "strength_basis": "As the salt-free 1 wt% solution.",
+      "solvent": "D2O",
+      "concentration": "1 wt%, 0.5 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p1_s10",
+      "name": "1 wt% copolymer in D2O, 1.0 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "1 wt% copolymer in D2O with 1.0 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "medium",
+      "strength_basis": "As the salt-free 1 wt% solution.",
+      "solvent": "D2O",
+      "concentration": "1 wt%, 1.0 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p02_s0",
+      "name": "0.2 wt% copolymer in D2O",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O",
+      "description": "0.2 wt% copolymer in D2O, no salt.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "weak",
+      "strength_basis": "Dilute solution, mostly unimers at low temperature.",
+      "solvent": "D2O",
+      "concentration": "0.2 wt%",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p02_s05",
+      "name": "0.2 wt% copolymer in D2O, 0.5 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "0.2 wt% copolymer in D2O with 0.5 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "weak",
+      "strength_basis": "Dilute solution.",
+      "solvent": "D2O",
+      "concentration": "0.2 wt%, 0.5 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p02_s10",
+      "name": "0.2 wt% copolymer in D2O, 1.0 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "0.2 wt% copolymer in D2O with 1.0 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "weak",
+      "strength_basis": "Dilute solution.",
+      "solvent": "D2O",
+      "concentration": "0.2 wt%, 1.0 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p20_s0",
+      "name": "20 wt% copolymer in D2O",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O",
+      "description": "20 wt% copolymer in D2O, no salt; forms an ordered micellar phase on heating.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "strong",
+      "strength_basis": "Concentrated, ordered micellar phase with Bragg peaks.",
+      "solvent": "D2O",
+      "concentration": "20 wt%",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p20_s05",
+      "name": "20 wt% copolymer in D2O, 0.5 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "20 wt% copolymer in D2O with 0.5 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "strong",
+      "strength_basis": "Concentrated micellar phase.",
+      "solvent": "D2O",
+      "concentration": "20 wt%, 0.5 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "p20_s10",
+      "name": "20 wt% copolymer in D2O, 1.0 M NaCl",
+      "formula": "HO(C2H4O)20(C3H6O)70(C2H4O)20H; D2O; NaCl",
+      "description": "20 wt% copolymer in D2O with 1.0 M NaCl.",
+      "form": [
+        "Polymer",
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "9003-11-6",
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Copolymer solutions in D2O",
+      "role": "sample",
+      "scattering_strength": "strong",
+      "strength_basis": "Concentrated micellar phase.",
+      "solvent": "D2O",
+      "concentration": "20 wt%, 1.0 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      },
+      "contrast": {
+        "scatterer": "PPO micelle core",
+        "sld_scatterer": 0.34,
+        "medium": "D2O",
+        "sld_medium": 6.37,
+        "delta": -6.03,
+        "assumptions": "Dry PPO at 1.00 g/cm3; the hydrated PEO corona (PEO 0.64) lies between core and solvent. No labile hydrogens apart from the two end groups."
+      }
+    },
+    {
+      "short_name": "d2o",
+      "name": "D2O",
+      "formula": "D2O",
+      "description": "Solvent background, no salt.",
+      "form": [
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "7789-20-0"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Solvent backgrounds",
+      "role": "background",
+      "scattering_strength": null,
+      "strength_basis": null,
+      "solvent": "D2O",
+      "concentration": null,
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      }
+    },
+    {
+      "short_name": "d2o_s05",
+      "name": "D2O, 0.5 M NaCl",
+      "formula": "D2O; NaCl",
+      "description": "Solvent background with 0.5 M NaCl.",
+      "form": [
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Solvent backgrounds",
+      "role": "background",
+      "scattering_strength": null,
+      "strength_basis": null,
+      "solvent": "D2O",
+      "concentration": "0.5 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      }
+    },
+    {
+      "short_name": "d2o_s10",
+      "name": "D2O, 1.0 M NaCl",
+      "formula": "D2O; NaCl",
+      "description": "Solvent background with 1.0 M NaCl.",
+      "form": [
+        "Liquid"
+      ],
+      "special_requirements": [
+        "None"
+      ],
+      "cas_numbers": [
+        "7789-20-0",
+        "7647-14-5"
+      ],
+      "density_g_cm3": 1.1,
+      "mass": 0.5,
+      "mass_unit": "Gram",
+      "count": 1,
+      "ipts_group": "Solvent backgrounds",
+      "role": "background",
+      "scattering_strength": null,
+      "strength_basis": null,
+      "solvent": "D2O",
+      "concentration": "1.0 M NaCl",
+      "thickness_mm": 1,
+      "cell": "banjo, quartz, 1 mm",
+      "confirmation": {
+        "disposition": "Dispose of as Radioactive Waste",
+        "container": "Banjo Cell 01",
+        "hazards": [
+          "None"
+        ],
+        "exposed_to_beam_before": false
+      }
+    }
+  ],
+  "safety": {
+    "answers": {
+      "biological": false,
+      "radioactive_elements": false,
+      "atomic_number_gt_82": false,
+      "gadolinium_gt_100mg": false,
+      "electrical_equipment": false,
+      "explosive": false,
+      "pressure_system": false,
+      "additional_chemicals": false,
+      "class_3b_4_laser": false,
+      "beryllium": false,
+      "hazardous_compressed_gas": false,
+      "dea_controlled": false
+    },
+    "details": {},
+    "chemicals": [],
+    "flags": []
+  },
+  "other_resources": {
+    "cnms_characterization": false,
+    "cnms_deuteration": false,
+    "deuteration_comment": null
+  },
+  "team": [
+    {
+      "first_name": "Alex",
+      "last_name": "Example",
+      "email": "alex.example@example.edu",
+      "institution": "Example State University",
+      "institution_role": "Professor",
+      "role": "PI",
+      "new_user": false
+    },
+    {
+      "first_name": "Robin",
+      "last_name": "Sample",
+      "email": "robin.sample@example.edu",
+      "institution": "Example State University",
+      "institution_role": "Graduate Student",
+      "role": "Experiment Lead",
+      "new_user": true
+    }
+  ],
+  "publications": {
+    "none": true,
+    "items": []
+  },
+  "narrative": {
+    "abstract": "Triblock copolymers of poly(ethylene oxide) and poly(propylene oxide) form micelles on heating, and at high concentration the micelles order into cubic phases. Added salt lowers the temperatures of both transitions, but it is not known whether it does so only by dehydrating the corona or also by changing the size and aggregation number of the micelles. We propose to measure small-angle neutron scattering from one copolymer in D2O at four concentrations (0.2 to 20 wt%), three NaCl concentrations (0, 0.5, 1.0 M) and four temperatures (10 to 55 C), covering Q from 0.004 to 0.5 1/A so that the micelle form factor, the intermicellar structure factor and the Bragg peaks of the ordered phase are all in one data set. Laboratory SAXS and rheology have located the transitions; SAXS cannot separate core and corona, which neutron contrast in D2O does. The measurements need two loadings of the Peltier block and two instrument configurations, 55 hours in total, and we request three days on EQ-SANS.",
+    "scientific_importance": "Poly(ethylene oxide)-poly(propylene oxide)-poly(ethylene oxide) triblock copolymers are the most widely used nonionic polymeric surfactants, and their self-assembly in water is set by temperature: below a critical micellization temperature the chains are dissolved as unimers, above it they form micelles with a dehydrated PPO core, and at high concentration the micelles pack into ordered cubic phases [1,2]. Inorganic salts shift all of these boundaries to lower temperature, an effect used in formulation to tune gelation near body temperature.\n\nWhat is not established is the mechanism. Salt may act only on the hydration of the PEO corona, in which case the micelle keeps its aggregation number and simply shrinks, or it may also change the core, in which case the aggregation number grows. The two pictures predict different dependences of the core radius, corona thickness and hard-sphere interaction radius on salt at fixed distance from the transition temperature. Distinguishing them requires the form factor and the structure factor of the micelles together, over a range of concentration.\n\nNeutrons are needed because the question is about core and corona separately. In D2O both blocks have strong contrast against the solvent, and the hydration of the corona enters the scattering length density profile directly, so a core-shell model can be fitted with few assumptions. X-ray contrast between hydrated PEO and water is too small for this.",
+    "preliminary_work": "We have mapped the micellization and gelation boundaries of the copolymer by differential scanning calorimetry and rheology for NaCl concentrations up to 1.0 M: the micellization temperature of the 5 wt% solution falls from 24 C without salt to 14 C at 1.0 M, and the 20 wt% solution gels at 30 C without salt and at 21 C at 1.0 M. Laboratory SAXS on the 20 wt% solutions shows the Bragg peaks of a body-centred cubic phase with a lattice parameter of about 19 nm. The SAXS intensity from the dilute solutions is too weak to fit a form factor. All samples for the proposed experiment are prepared from one polymer batch and will be made in D2O one week before the beamtime.",
+    "choice_of_instrument": "The micelles have a core radius of about 4 nm and an overall radius of about 8 nm, the centre-to-centre distance in the ordered phase is 16 to 19 nm, and aggregates near the cloud point reach 100 nm. This needs Q from about 0.004 to 0.5 1/A. EQ-SANS covers it with two settings, 4 m with 10 A neutrons (0.0035 to 0.08 1/A) and 2.5 m with 2.5 A neutrons (0.012 to 0.5 1/A), which overlap between 0.012 and 0.08 1/A. Its wide wavelength band gives the dynamic range in one setting that the temperature series needs, and the Peltier block holds twelve cells at a controlled temperature. If EQ-SANS is not available the experiment could be done on CG-2 GP-SANS with three detector distances.",
+    "experiment_plan": "Fifteen solutions will be measured in quartz banjo cells on the Peltier block: the copolymer at 0.2, 1, 5 and 20 wt% in D2O, each with 0, 0.5 and 1.0 M NaCl, and the three solvents as backgrounds. The path length is 1 mm for all of them. Every sample is measured at 10, 25, 40 and 55 C, which places each salt series below, near and above its transition, in both configurations.\n\nThe first loading holds the 5, 1 and 0.2 wt% solutions (nine cells) next to the Porasil standard and the empty cell; the second holds the 20 wt% solutions and the three solvents. Counting times follow the beamline's practice: concentrated micellar solutions scatter strongly (0.25 to 0.8 pc per run), the 1 wt% solutions are counted for 0.9 to 1.7 pc and the 0.2 wt% solutions for 2.5 to 5 pc; a transmission run is taken for every sample at every temperature. Thirty minutes are allowed for equilibration at each temperature.\n\n{{time_table}}\n\nThe total is 55 hours, and we request three days.",
+    "data_analysis_outcomes": "Data will be reduced to absolute intensity with the facility software and fitted with a core-shell sphere form factor and a hard-sphere structure factor, simultaneously for the two configurations; the ordered phase will be indexed from its Bragg peaks. The fits give the aggregation number, core radius, corona thickness and corona hydration as functions of salt concentration and of distance from the micellization temperature. If the aggregation number is independent of salt at fixed distance from the transition, salt acts on the corona alone; if it grows, the core is involved. Either result settles a question that is at present answered by assumption in models of salt effects on nonionic block copolymers.",
+    "safety_considerations": "The samples are dilute aqueous solutions of a nonionic block copolymer with sodium chloride in D2O. None of the components is hazardous. The solutions are sealed in quartz cells at 10 to 55 C and atmospheric pressure. No chemicals other than the samples are brought, and no user equipment is used.",
+    "references": [
+      {
+        "n": 1,
+        "citation": "P. Alexandridis and T. A. Hatton, Poly(ethylene oxide)-poly(propylene oxide)-poly(ethylene oxide) block copolymer surfactants in aqueous solutions and at interfaces: thermodynamics, structure, dynamics, and modeling, Colloids Surf. A 96, 1-46 (1995).",
+        "doi": null,
+        "verified": false
+      },
+      {
+        "n": 2,
+        "citation": "K. Mortensen and J. S. Pedersen, Structural study on the micelle formation of poly(ethylene oxide)-poly(propylene oxide)-poly(ethylene oxide) triblock copolymer in aqueous solution, Macromolecules 26, 805-812 (1993).",
+        "doi": null,
+        "verified": false
+      }
+    ],
+    "figures": []
+  },
+  "plan": {
+    "q_range_needed": {
+      "q_min": 0.004,
+      "q_max": 0.5,
+      "basis": "Micelle core 4 nm and overall radius 8 nm (form factor to 0.5 1/A), intermicellar distance 16 to 19 nm (peaks near 0.04 1/A), aggregates up to 100 nm near the cloud point (0.004 1/A)."
+    },
+    "configurations": [
+      "4m_10A",
+      "2.5m_2.5A"
+    ],
+    "transmission_slit_5mm": false,
+    "blocks": [
+      {
+        "id": "dilute",
+        "description": "5, 1 and 0.2 wt% solutions",
+        "holder": "peltier",
+        "samples": [
+          "p5_s0",
+          "p5_s05",
+          "p5_s10",
+          "p1_s0",
+          "p1_s05",
+          "p1_s10",
+          "p02_s0",
+          "p02_s05",
+          "p02_s10"
+        ],
+        "configurations": [
+          "4m_10A",
+          "2.5m_2.5A"
+        ],
+        "temperatures_c": [
+          10,
+          25,
+          40,
+          55
+        ]
+      },
+      {
+        "id": "ordered",
+        "description": "20 wt% solutions and solvent backgrounds",
+        "holder": "peltier",
+        "samples": [
+          "p20_s0",
+          "p20_s05",
+          "p20_s10",
+          "d2o",
+          "d2o_s05",
+          "d2o_s10"
+        ],
+        "configurations": [
+          "4m_10A",
+          "2.5m_2.5A"
+        ],
+        "temperatures_c": [
+          10,
+          25,
+          40,
+          55
+        ]
+      }
+    ],
+    "extra_hours": [],
+    "feasibility_notes": [
+      "Q down to 0.004 1/A is reached at 4 m with 10 A neutrons; 8 m is not needed.",
+      "20 wt% solutions in 1 mm cells: multiple scattering near the Bragg peaks should be checked from the transmission."
+    ]
+  },
+  "provenance": {
+    "plan.configurations": {
+      "source": "inferred",
+      "confidence": "high",
+      "evidence": "Q range 0.004 to 0.5 1/A is covered by 4 m / 10 A and 2.5 m / 2.5 A with overlap.",
+      "confirmed": true
+    },
+    "samples[*].scattering_strength": {
+      "source": "inferred",
+      "confidence": "medium",
+      "evidence": "From concentration and contrast in D2O.",
+      "confirmed": true
+    },
+    "funding.research_areas": {
+      "source": "inferred",
+      "confidence": "high",
+      "evidence": "Block copolymer micelles.",
+      "confirmed": true
+    },
+    "samples[*].confirmation.disposition": {
+      "source": "default",
+      "confidence": "high",
+      "evidence": "Liquid samples are normally disposed of at the facility.",
+      "confirmed": true
+    },
+    "samples[*].confirmation.container": {
+      "source": "inferred",
+      "confidence": "high",
+      "evidence": "Banjo cells of the stated path length.",
+      "confirmed": true
+    }
+  },
+  "open_items": [],
+  "time_budget": {
+    "generated_by": "estimate_time.py",
+    "power_mw": 1.8,
+    "pc_per_hour": 4.5,
+    "blocks": [
+      {
+        "block": "dilute",
+        "samples": 9,
+        "temperatures": 4,
+        "configurations": [
+          "4m_10A",
+          "2.5m_2.5A"
+        ],
+        "scattering_pc": 133.8,
+        "transmission_pc": 14.4,
+        "runs": 144,
+        "config_changes": 8,
+        "counting_hours": 32.93,
+        "overhead_hours": 3.58
+      },
+      {
+        "block": "ordered",
+        "samples": 6,
+        "temperatures": 4,
+        "configurations": [
+          "4m_10A",
+          "2.5m_2.5A"
+        ],
+        "scattering_pc": 43.8,
+        "transmission_pc": 9.6,
+        "runs": 96,
+        "config_changes": 8,
+        "counting_hours": 11.87,
+        "overhead_hours": 3.58
+      }
+    ],
+    "calibration": {
+      "pc": 4.4,
+      "runs": 10,
+      "hours": 0.98,
+      "what": [
+        "empty beam",
+        "Porasil standard",
+        "empty cell"
+      ]
+    },
+    "total_pc": 206.0,
+    "scattering_pc": 177.6,
+    "transmission_pc": 24.0,
+    "runs": 250,
+    "counting_hours": 45.8,
+    "configuration_changes": 18,
+    "temperature_points": 8,
+    "holder_loadings": 2,
+    "overhead_hours": 7.5,
+    "extra_hours": 0,
+    "buffer_hours": 2,
+    "total_hours": 55.3,
+    "days_needed": 2.3,
+    "days_recommended": 3,
+    "notes": []
+  },
+  "run_scripts": [
+    {
+      "block": "dilute",
+      "file": "run_01_dilute.py",
+      "script": "# Temperature-Driven Micellization and Ordering of a PEO-PPO-PEO Triblock Copolymer in Salt Solutions\n# Loading 1 of 2: dilute (5, 1 and 0.2 wt% solutions)\n# Holder: Peltier block. Draft written from the proposal: check positions and charges with the local contact.\n#\n# pos  short name        sample\n#   1  (open)            empty beam\n#   2  porsil            Porasil standard\n#   3  emptycell         empty cell\n#   4  p5_s0             5 wt% copolymer in D2O\n#   5  p5_s05            5 wt% copolymer in D2O, 0.5 M NaCl\n#   6  p5_s10            5 wt% copolymer in D2O, 1.0 M NaCl\n#   7  p1_s0             1 wt% copolymer in D2O\n#   8  p1_s05            1 wt% copolymer in D2O, 0.5 M NaCl\n#   9  p1_s10            1 wt% copolymer in D2O, 1.0 M NaCl\n#  10  p02_s0            0.2 wt% copolymer in D2O\n#  11  p02_s05           0.2 wt% copolymer in D2O, 0.5 M NaCl\n#  12  p02_s10           0.2 wt% copolymer in D2O, 1.0 M NaCl\n\nfrom epics import caget\nfrom scan import *\nimport os\nimport sys\nsys.path.append('/home/controls/var/tmp/scripting/dev/')\nfrom eqsans_scanfunctions_live import *\n\nsetipts(0)   # replace 0 with the IPTS number\n\n# Transmission 4m 10a\nloadconf('conf_4000mm_10p0A_60Hz_trans')\nopenShutter()\nrunsampleid('T-empty beam 4m 10a', 0, 'peltier', 'pc', 1, 0.25)\nrunsampleid('T-porsil 4m 10a', 0, 'peltier', 'pc', 2, 0.25)\nrunsampleid('T-emptycell 4m 10a', 0, 'peltier', 'pc', 3, 0.25)\ncloseShutter()\n\n# Scattering 4m 10a\nloadconf('conf_4000mm_10p0A_60Hz_scatt')\nopenShutter()\nrunsampleid('S-porsil 4m 10a', 0, 'peltier', 'pc', 2, 0.3)\nrunsampleid('S-emptycell 4m 10a', 0, 'peltier', 'pc', 3, 1.7)\ncloseShutter()\n\n# Transmission 2.5m 2.5a\nloadconf('conf_2500mm_2p5A_60Hz_trans')\nopenShutter()\nrunsampleid('T-empty beam 2.5m 2.5a', 0, 'peltier', 'pc', 1, 0.15)\nrunsampleid('T-porsil 2.5m 2.5a', 0, 'peltier', 'pc', 2, 0.15)\nrunsampleid('T-emptycell 2.5m 2.5a', 0, 'peltier', 'pc', 3, 0.15)\ncloseShutter()\n\n# Scattering 2.5m 2.5a\nloadconf('conf_2500mm_2p5A_60Hz_scatt')\nopenShutter()\nrunsampleid('S-porsil 2.5m 2.5a', 0, 'peltier', 'pc', 2, 0.3)\nrunsampleid('S-emptycell 2.5m 2.5a', 0, 'peltier', 'pc', 3, 0.9)\ncloseShutter()\n\ntemp_list = [10, 25, 40, 55]\n\nfor T in temp_list:\n    if T >= 80:\n        set_polysci_temp(60)\n    setpeltier1temp(T)\n    setpeltier2temp(T)\n    delay(1800)   # temperature equilibration\n\n    # Transmission 4m 10a\n    loadconf('conf_4000mm_10p0A_60Hz_trans')\n    openShutter()\n    runsampleid(f'T-p5_s0 4m 10a {T}C', 0, 'peltier', 'pc', 4, 0.25)\n    runsampleid(f'T-p5_s05 4m 10a {T}C', 0, 'peltier', 'pc', 5, 0.25)\n    runsampleid(f'T-p5_s10 4m 10a {T}C', 0, 'peltier', 'pc', 6, 0.25)\n    runsampleid(f'T-p1_s0 4m 10a {T}C', 0, 'peltier', 'pc', 7, 0.25)\n    runsampleid(f'T-p1_s05 4m 10a {T}C', 0, 'peltier', 'pc', 8, 0.25)\n    runsampleid(f'T-p1_s10 4m 10a {T}C', 0, 'peltier', 'pc', 9, 0.25)\n    runsampleid(f'T-p02_s0 4m 10a {T}C', 0, 'peltier', 'pc', 10, 0.25)\n    runsampleid(f'T-p02_s05 4m 10a {T}C', 0, 'peltier', 'pc', 11, 0.25)\n    runsampleid(f'T-p02_s10 4m 10a {T}C', 0, 'peltier', 'pc', 12, 0.25)\n    closeShutter()\n\n    # Scattering 4m 10a\n    loadconf('conf_4000mm_10p0A_60Hz_scatt')\n    openShutter()\n    runsampleid(f'S-p5_s0 4m 10a {T}C', 0, 'peltier', 'pc', 4, 0.8)\n    runsampleid(f'S-p5_s05 4m 10a {T}C', 0, 'peltier', 'pc', 5, 0.8)\n    runsampleid(f'S-p5_s10 4m 10a {T}C', 0, 'peltier', 'pc', 6, 0.8)\n    runsampleid(f'S-p1_s0 4m 10a {T}C', 0, 'peltier', 'pc', 7, 1.7)\n    runsampleid(f'S-p1_s05 4m 10a {T}C', 0, 'peltier', 'pc', 8, 1.7)\n    runsampleid(f'S-p1_s10 4m 10a {T}C', 0, 'peltier', 'pc', 9, 1.7)\n    runsampleid(f'S-p02_s0 4m 10a {T}C', 0, 'peltier', 'pc', 10, 5)\n    runsampleid(f'S-p02_s05 4m 10a {T}C', 0, 'peltier', 'pc', 11, 5)\n    runsampleid(f'S-p02_s10 4m 10a {T}C', 0, 'peltier', 'pc', 12, 5)\n    closeShutter()\n\n    # Transmission 2.5m 2.5a\n    loadconf('conf_2500mm_2p5A_60Hz_trans')\n    openShutter()\n    runsampleid(f'T-p5_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 4, 0.15)\n    runsampleid(f'T-p5_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 5, 0.15)\n    runsampleid(f'T-p5_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 6, 0.15)\n    runsampleid(f'T-p1_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 7, 0.15)\n    runsampleid(f'T-p1_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 8, 0.15)\n    runsampleid(f'T-p1_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 9, 0.15)\n    runsampleid(f'T-p02_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 10, 0.15)\n    runsampleid(f'T-p02_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 11, 0.15)\n    runsampleid(f'T-p02_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 12, 0.15)\n    closeShutter()\n\n    # Scattering 2.5m 2.5a\n    loadconf('conf_2500mm_2p5A_60Hz_scatt')\n    openShutter()\n    runsampleid(f'S-p5_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 4, 0.25)\n    runsampleid(f'S-p5_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 5, 0.25)\n    runsampleid(f'S-p5_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 6, 0.25)\n    runsampleid(f'S-p1_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 7, 0.9)\n    runsampleid(f'S-p1_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 8, 0.9)\n    runsampleid(f'S-p1_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 9, 0.9)\n    runsampleid(f'S-p02_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 10, 2.5)\n    runsampleid(f'S-p02_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 11, 2.5)\n    runsampleid(f'S-p02_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 12, 2.5)\n    closeShutter()\n"
+    },
+    {
+      "block": "ordered",
+      "file": "run_02_ordered.py",
+      "script": "# Temperature-Driven Micellization and Ordering of a PEO-PPO-PEO Triblock Copolymer in Salt Solutions\n# Loading 2 of 2: ordered (20 wt% solutions and solvent backgrounds)\n# Holder: Peltier block. Draft written from the proposal: check positions and charges with the local contact.\n#\n# pos  short name        sample\n#   1  p20_s0            20 wt% copolymer in D2O\n#   2  p20_s05           20 wt% copolymer in D2O, 0.5 M NaCl\n#   3  p20_s10           20 wt% copolymer in D2O, 1.0 M NaCl\n#   4  d2o               D2O\n#   5  d2o_s05           D2O, 0.5 M NaCl\n#   6  d2o_s10           D2O, 1.0 M NaCl\n\nfrom epics import caget\nfrom scan import *\nimport os\nimport sys\nsys.path.append('/home/controls/var/tmp/scripting/dev/')\nfrom eqsans_scanfunctions_live import *\n\nsetipts(0)   # replace 0 with the IPTS number\n\ntemp_list = [10, 25, 40, 55]\n\nfor T in temp_list:\n    if T >= 80:\n        set_polysci_temp(60)\n    setpeltier1temp(T)\n    setpeltier2temp(T)\n    delay(1800)   # temperature equilibration\n\n    # Transmission 4m 10a\n    loadconf('conf_4000mm_10p0A_60Hz_trans')\n    openShutter()\n    runsampleid(f'T-p20_s0 4m 10a {T}C', 0, 'peltier', 'pc', 1, 0.25)\n    runsampleid(f'T-p20_s05 4m 10a {T}C', 0, 'peltier', 'pc', 2, 0.25)\n    runsampleid(f'T-p20_s10 4m 10a {T}C', 0, 'peltier', 'pc', 3, 0.25)\n    runsampleid(f'T-d2o 4m 10a {T}C', 0, 'peltier', 'pc', 4, 0.25)\n    runsampleid(f'T-d2o_s05 4m 10a {T}C', 0, 'peltier', 'pc', 5, 0.25)\n    runsampleid(f'T-d2o_s10 4m 10a {T}C', 0, 'peltier', 'pc', 6, 0.25)\n    closeShutter()\n\n    # Scattering 4m 10a\n    loadconf('conf_4000mm_10p0A_60Hz_scatt')\n    openShutter()\n    runsampleid(f'S-p20_s0 4m 10a {T}C', 0, 'peltier', 'pc', 1, 0.8)\n    runsampleid(f'S-p20_s05 4m 10a {T}C', 0, 'peltier', 'pc', 2, 0.8)\n    runsampleid(f'S-p20_s10 4m 10a {T}C', 0, 'peltier', 'pc', 3, 0.8)\n    runsampleid(f'S-d2o 4m 10a {T}C', 0, 'peltier', 'pc', 4, 1.7)\n    runsampleid(f'S-d2o_s05 4m 10a {T}C', 0, 'peltier', 'pc', 5, 1.7)\n    runsampleid(f'S-d2o_s10 4m 10a {T}C', 0, 'peltier', 'pc', 6, 1.7)\n    closeShutter()\n\n    # Transmission 2.5m 2.5a\n    loadconf('conf_2500mm_2p5A_60Hz_trans')\n    openShutter()\n    runsampleid(f'T-p20_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 1, 0.15)\n    runsampleid(f'T-p20_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 2, 0.15)\n    runsampleid(f'T-p20_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 3, 0.15)\n    runsampleid(f'T-d2o 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 4, 0.15)\n    runsampleid(f'T-d2o_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 5, 0.15)\n    runsampleid(f'T-d2o_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 6, 0.15)\n    closeShutter()\n\n    # Scattering 2.5m 2.5a\n    loadconf('conf_2500mm_2p5A_60Hz_scatt')\n    openShutter()\n    runsampleid(f'S-p20_s0 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 1, 0.25)\n    runsampleid(f'S-p20_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 2, 0.25)\n    runsampleid(f'S-p20_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 3, 0.25)\n    runsampleid(f'S-d2o 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 4, 0.9)\n    runsampleid(f'S-d2o_s05 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 5, 0.9)\n    runsampleid(f'S-d2o_s10 2.5m 2.5a {T}C', 0, 'peltier', 'pc', 6, 0.9)\n    closeShutter()\n"
+    }
+  ]
+}
