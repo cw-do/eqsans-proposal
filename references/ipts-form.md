@@ -19,6 +19,10 @@ for every item; `validate.py` reports the ones still empty.
 The form has no place for configurations, per-sample counting, path lengths, or lists of
 concentrations and temperatures. Those live in `plan` and in the Statement of Research.
 
+Most items are choices from a list (check boxes, radio buttons, drop-down lists). The lists are
+the `enum`s of the schema, read from the form itself. For every such item, go down the list and
+judge which choices apply to this experiment; the user confirms or corrects the ticked boxes.
+
 ## Who answers what
 
 Ask the user (never guess):
@@ -57,8 +61,9 @@ Decide and show, then let the user correct:
   One row has one container, one disposition and one exposure answer, so samples in different
   cells belong to different groups
 
-Propose with a reason, and have the user confirm each one: the twelve safety answers. Look in the
-science for nanomaterials (anything with a dimension between 1 and 100 nm that is not bound in a
+Propose with a reason, and have the user confirm each one: the hazards of every sample and the
+twelve safety answers. Do the hazard review of `references/safety.md` first; every answer is one
+of the form's choices. Look in the science for organic solvents and other hazardous liquids, nanomaterials (anything with a dimension between 1 and 100 nm that is not bound in a
 matrix), chemicals brought besides the samples, pressure cells or gas systems, electrical
 equipment the user brings, biological material, radioactive or heavy elements (atomic number
 above 82), gadolinium above 100 mg, beryllium, lasers, controlled substances. A yes needs detail
@@ -116,7 +121,7 @@ optional.
 | `confirmation.disposition` | Default "Dispose of as Radioactive Waste". If the user wants the samples back: "Ship to the User’s requested destination" |
 | `confirmation.container` | From the IPTS list in the schema. Banjo cells are "Banjo Cell 01", "02", "05", "10" by path length in mm; use "Banjo Cell 01" unless the user says otherwise. Powders, gels and pastes in demountable titanium cells are "Titanium Cell". Other cells have their own entries ("Flow Cell", "Pressure Cell", "Quartz Cuvette not banjo", "Other", ...) |
 | `confirmation.exposed_to_beam_before` | Default no; yes only for material that was measured with neutrons before |
-| `confirmation.hazards` | A safety answer. Read the composition and propose: "None", or the classes that apply (for example "Unbound Engineered Nanomaterial (a dimension between 1 and 100-nm)", "Combustible / Flammable", "Corrosive", "Irritant"). The user confirms it. It must agree with the Safety page |
+| `confirmation.hazards` | A safety answer, chosen from the form's list. It is the union of the classes that the hazard review (`references/safety.md`, `safety.hazard_review`) found for the chemicals of the sample, solvent included, or "None" when every one of them is harmless. The user confirms it. `validate.py` refuses a sample whose hazards differ from its review |
 
 Record the defaults you used in `provenance` (for all samples at once with a path such as
 `samples[*].confirmation.disposition`) and include them in the table of decisions you show.

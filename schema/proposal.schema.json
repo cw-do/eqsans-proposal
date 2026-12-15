@@ -854,6 +854,13 @@
                   "null"
                 ],
                 "description": "Densities, deuteration level, exchange of labile hydrogens, hydration."
+              },
+              "sources": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Where the formula and the mass density of the scatterer and of the medium came from (data sheet, handbook, database, publication, with the address when it was looked up), or 'agent knowledge' when it was not checked."
               }
             }
           }
@@ -998,8 +1005,31 @@
               "hazards": {
                 "type": "array",
                 "items": {
-                  "type": "string"
-                }
+                  "type": "string",
+                  "enum": [
+                    "Acute Toxin",
+                    "Beryllium or Beryllium Compound",
+                    "Biological Material",
+                    "Carcinogen",
+                    "Combustible / Flammable",
+                    "Compressed Gas",
+                    "Corrosive",
+                    "Explosive",
+                    "Irritant",
+                    "Organic Peroxide / Self-Heating / Self-Reactive",
+                    "Oxidizer",
+                    "Pyrophoric (spontaneously ignites in air)",
+                    "Radioactive: The sample contains materials like depleted uranium or actinides BEFORE beam exposure at ORNL",
+                    "Reproductive Toxin",
+                    "Respiratory Sensitizer",
+                    "Skin Sensitizer",
+                    "Unbound Engineered Nanomaterial (a dimension between 1 and 100-nm)",
+                    "Water-Reactive",
+                    "Other",
+                    "None"
+                  ]
+                },
+                "description": "IPTS 'Hazard(s)' of the chemical worksheet: the same list as for samples."
               },
               "state": {
                 "type": "string",
@@ -1011,15 +1041,52 @@
               },
               "ppe": {
                 "type": "array",
+                "description": "IPTS 'PPE/Engineering Controls': only these choices.",
                 "items": {
-                  "type": "string"
+                  "type": "string",
+                  "enum": [
+                    "Additional Eye/Face Protection - Goggles, Face shield, etc",
+                    "Chemical Apron",
+                    "Double Glove",
+                    "Glove Box - inert atmosphere",
+                    "Hood - Good Ventilation",
+                    "Lab Coat",
+                    "Small volumes/amounts",
+                    "Static Mat",
+                    "Other Controls"
+                  ]
                 }
               },
               "glove_material": {
                 "type": [
                   "string",
                   "null"
-                ]
+                ],
+                "enum": [
+                  "Butol",
+                  "Cryo",
+                  "Heat Resistant",
+                  "Leather/Cutting",
+                  "Neoprene",
+                  "Nitrile",
+                  null
+                ],
+                "description": "IPTS 'Glove Material': only these choices ('Butol' is the form's spelling of butyl)."
+              },
+              "hazard_other": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "IPTS 'Other Sample Hazard': required when hazards includes Other."
+              },
+              "ppe_other": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 500,
+                "description": "IPTS 'Other Controls': required when ppe includes Other Controls."
               }
             }
           }
@@ -1030,6 +1097,140 @@
             "type": "string"
           },
           "description": "Things in the science text that bear on safety and that the user should look at (for example unbound nanomaterial)."
+        },
+        "hazard_review": {
+          "type": "array",
+          "description": "The hazard review of references/safety.md: one entry for every chemical in the samples, solvents included, and for every chemical brought besides them. The agent finds the classification in a source and proposes; the user confirms the sample hazards.",
+          "items": {
+            "type": "object",
+            "required": [
+              "chemical",
+              "in_samples",
+              "hazards",
+              "basis",
+              "source_type",
+              "source"
+            ],
+            "properties": {
+              "chemical": {
+                "type": "string",
+                "description": "Full chemical name, not an abbreviation."
+              },
+              "aliases": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Abbreviations and other names the proposal text uses for it."
+              },
+              "formula": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cas": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Only when found in the source."
+              },
+              "in_samples": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                },
+                "description": "short_name of every sample that contains it, or '*' for all samples, or 'worksheet' for a chemical brought besides the samples."
+              },
+              "amount": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Its concentration or amount in the sample as loaded."
+              },
+              "hazards": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "Acute Toxin",
+                    "Beryllium or Beryllium Compound",
+                    "Biological Material",
+                    "Carcinogen",
+                    "Combustible / Flammable",
+                    "Compressed Gas",
+                    "Corrosive",
+                    "Explosive",
+                    "Irritant",
+                    "Organic Peroxide / Self-Heating / Self-Reactive",
+                    "Oxidizer",
+                    "Pyrophoric (spontaneously ignites in air)",
+                    "Radioactive: The sample contains materials like depleted uranium or actinides BEFORE beam exposure at ORNL",
+                    "Reproductive Toxin",
+                    "Respiratory Sensitizer",
+                    "Skin Sensitizer",
+                    "Unbound Engineered Nanomaterial (a dimension between 1 and 100-nm)",
+                    "Water-Reactive",
+                    "Other",
+                    "None"
+                  ]
+                },
+                "description": "IPTS hazard classes that apply to the sample as loaded, or ['None']."
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The classification as the source gives it (hazard statements or signal words), and why a class does or does not apply at this concentration."
+              },
+              "source_type": {
+                "type": "string",
+                "enum": [
+                  "safety data sheet",
+                  "chemical database",
+                  "supplier page",
+                  "encyclopedia",
+                  "user",
+                  "agent knowledge"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The address or citation of the source that was read; for 'agent knowledge' what the statement rests on."
+              },
+              "boiling_point_c": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "For liquids: needed to judge sealing and the temperature range."
+              },
+              "flash_point_c": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "controls": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "What is done about it while loading and measuring: hood, gloves and their material, eye protection, sealing, amount."
+              },
+              "cell_compatibility": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Whether cell, seal and stopper withstand it, or the question to put to the instrument scientist."
+              }
+            }
+          }
         }
       }
     },

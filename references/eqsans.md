@@ -61,6 +61,26 @@ Overheads: 10 min for each change of configuration, 30 min at each temperature s
 plan less than 15), 15 min for each loading of the holder, and one buffer of 2 h for the
 experiment.
 
+### Whole days
+
+Beamtime is given in whole days of 24 h. A plan of 28 h is neither a one-day nor a two-day
+experiment: the user either gets one day and cannot finish, or two days and leaves most of the
+second empty. So after `estimate_time.py`, shape the plan to a whole number of days, and tell
+the user which way you went and what it cost.
+
+- **A few hours over (up to about 6 h): trim to fit.** In order of least harm: count solvent
+  backgrounds and strong scatterers less; measure the backgrounds that barely differ from each
+  other once instead of for every sample; drop the configuration a blank does not need; reduce
+  the number of loadings (each costs 15 min and its configuration changes); drop the least
+  informative sample. Do not cut the buffer, and do not cut weak samples below the counting
+  table.
+- **Far from a boundary: fill the last day.** More statistics on the weak samples, a repeat,
+  further concentrations or a temperature point, in that order of usefulness to the science.
+- Say in the Experiment Plan that the plan fills the days requested.
+
+The script prints a note when the total is within 6 h above a whole day or leaves 8 h or more of
+the last day empty.
+
 ## Sample holders and cells
 
 | Holder (id in the plan) | Positions | Cells | For | Temperature |

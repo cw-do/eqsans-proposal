@@ -7,7 +7,15 @@ which X-rays cannot tell apart, differ more than almost any two elements. Every 
 in an EQ-SANS proposal is made with neutron SLDs.
 
 Always compute, never recall: `python scripts/sld.py "<formula>" --density <g/cm3> --in <medium>`.
-`python scripts/sld.py --table` lists common materials.
+The script does the arithmetic from scattering lengths. Its two inputs are yours to find: the
+chemical formula (of the molecule or the repeat unit, with D written for deuterium) and the mass
+density. Take them from a source you can name: the supplier's data sheet, a handbook, a chemical
+database, a publication, or the user's own measurement. Record the source in
+`samples[].contrast.sources`, and write "agent knowledge" when you did not look it up, so that
+the user knows which numbers to check. For a deuterated solvent use the density of the
+deuterated liquid, not of the hydrogenated one. `python scripts/sld.py --table` lists a few
+common materials to orient by; it is not the source of a number in a proposal for anything
+outside that list.
 
 ## Values to orient by (1e-6 1/A^2, from the script)
 
@@ -34,7 +42,7 @@ most inorganic particles between 2.5 and 7.
    pair that matters.
 2. **The SLDs and the contrast** delta rho = SLD(scatterer) - SLD(medium). Intensity goes with
    its square. Record them in `samples[].contrast` with the assumptions (density used,
-   deuteration level, exchange).
+   deuteration level, exchange) and the sources of formula and density.
 3. **Whether it is enough.** Use I(0) = phi (1 - phi) V (delta rho)^2 for a first estimate
    (`--fraction` and `--radius` of the script) and compare it with the flat background of the
    medium. This estimate is the low-Q limit for non-interacting spheres. It tells you the order

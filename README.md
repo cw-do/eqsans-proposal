@@ -30,8 +30,18 @@ Version 0.1.0. A first version: it has been used on a few proposals, not many. S
 - sample holders and what each is for: banjo cells for liquids, demountable titanium cells for
   powders, gels and pastes, the Peltier block for wide temperature ranges
 - neutron contrast: scattering length densities, match points, solvent choice, computed by a script
+  from the formula and density the agent finds and cites
+- the hazard review: the agent looks up every chemical of the samples, solvents included, in a
+  safety data sheet or a chemical database, records the source, and ticks the form's hazard list
+  for every sample row; you confirm
+- beamtime comes in whole days: a plan a few hours over a day is trimmed, one that leaves a day
+  half empty is filled
 - what the proposal form asks, section by section, and who answers each item
 - the template and page limit of the Statement of Research
+
+The skill carries what an agent cannot find elsewhere (the instrument's numbers and practice, the
+form's items and choices) and the list of things that must not be missed. General knowledge, such
+as the hazards or the density of a chemical, the agent looks up and cites.
 
 Judgement is written down in `SKILL.md` and `references/`. Arithmetic is done by the scripts in
 `scripts/`, which read their numbers from `data/eqsans.json`, so two agents arrive at the same

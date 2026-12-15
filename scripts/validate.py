@@ -318,6 +318,99 @@ def check_consistency(p, r):
         r.add("MISSING", item["field"], f"open question: {item['question']}")
 
 
+def review_for(p, short_name):
+    """Entries of safety.hazard_review that cover a sample."""
+    return [e for e in p["safety"].get("hazard_review") or [] if short_name in e["in_samples"] or "*" in e["in_samples"]]
+
+
+def check_safety(p, r):
+    """The hazard review (references/safety.md): every sample is covered by entries that name a source, the hazards
+    of the sample are those of its chemicals, the text names them, and no liquid is taken to its boiling point.
+    The script holds no chemical knowledge: it checks that the review was done and that the file agrees with it."""
+    review = p["safety"].get("hazard_review") or []
+    samples = [s for s in p["samples"] if s["role"] in ("sample", "background")]
+    names = {s["short_name"] for s in p["samples"]}
+    if samples and not review:
+        r.add("MISSING", "safety.hazard_review", "no hazard review: look up every chemical of the samples (solvents included) in a safety data sheet "
+              "or a chemical database and record class, basis and source (references/safety.md)")
+        return
+    for i, e in enumerate(review):
+        tag = f"safety.hazard_review[{e['chemical']}]"
+        for name in e["in_samples"]:
+            if name not in names and name not in ("*", "worksheet"):
+                r.add("ERROR", tag, f"'{name}' is not a sample of this proposal")
+        if "None" in e["hazards"] and len(e["hazards"]) > 1:
+            r.add("ERROR", tag, "'None' stands next to other hazard classes")
+        if e["source_type"] == "agent knowledge":
+            r.add("CONFIRM", tag, "classification from the agent's own knowledge, not read from a source: check it against the safety data sheet")
+        if e["hazards"] != ["None"] and blank(e.get("controls")):
+            r.add("MISSING", f"{tag}.controls", "say what is done about this hazard while loading and measuring")
+    text = " ".join([p["narrative"].get("safety_considerations") or ""]).lower()
+    for e in review:
+        if e["hazards"] == ["None"]:
+            continue
+        if not any(n.lower() in text for n in [e["chemical"]] + (e.get("aliases") or [])):
+            r.add("MISSING", "narrative.safety_considerations", f"does not name {e['chemical']} ({', '.join(e['hazards'])}): state the hazard and the control")
+    for s in samples:
+        tag = f"samples[{s['short_name']}]"
+        entries = review_for(p, s["short_name"])
+        if not entries:
+            r.add("MISSING", f"{tag}.confirmation.hazards", "no entry of safety.hazard_review covers this sample")
+            continue
+        stated = set((s.get("confirmation") or {}).get("hazards") or [])
+        if not stated:
+            continue                                   # reported as MISSING by the completeness check
+        found = {h for e in entries for h in e["hazards"]} - {"None"}
+        if "None" in stated and len(stated) > 1:
+            r.add("ERROR", f"{tag}.confirmation.hazards", "'None' stands next to other hazard classes")
+        lacking = sorted(found - stated)
+        if lacking:
+            who = ", ".join(sorted({e["chemical"] for e in entries if set(e["hazards"]) & set(lacking)}))
+            r.add("ERROR", f"{tag}.confirmation.hazards", f"the hazard review finds {', '.join(lacking)} ({who}), the sample does not list "
+                  + ("it" if len(lacking) == 1 else "them"))
+        extra = sorted(stated - found - {"None"})
+        if extra:
+            r.add("ERROR", f"{tag}.confirmation.hazards", f"{', '.join(extra)} is listed, but no entry of the hazard review gives it: add the chemical and its source")
+    groups = {}
+    for s in samples:
+        if s.get("ipts_group"):
+            groups.setdefault(s["ipts_group"], set()).add(json.dumps(sorted((s.get("confirmation") or {}).get("hazards") or [])))
+    for name, values in groups.items():
+        if len(values) > 1:
+            r.add("ERROR", f"samples (group '{name}')", "members differ in their hazards: one IPTS row takes one answer, so split the group")
+    # liquids near their boiling point
+    for b in p["plan"]["blocks"]:
+        temps = b.get("temperatures_c") or []
+        for e in review:
+            bp = e.get("boiling_point_c")
+            inside = [n for n in b["samples"] if n in e["in_samples"] or "*" in e["in_samples"]]
+            if bp is None or not inside:
+                continue
+            hot = max(temps) if temps else None
+            if hot is not None and hot >= bp:
+                r.add("ERROR", f"plan.blocks[{b['id']}]", f"{hot:g} C is at or above the boiling point of {e['chemical']} ({bp:g} C)")
+            elif hot is not None and bp - hot < 20:
+                r.add("NOTE", f"plan.blocks[{b['id']}]", f"{hot:g} C is within 20 C of the boiling point of {e['chemical']} ({bp:g} C): sealed cells, and ask the instrument scientist")
+            elif bp < 70:
+                r.add("NOTE", f"plan.blocks[{b['id']}]", f"{e['chemical']} boils at {bp:g} C: the cells must be sealed, and the fill checked before and after")
+    worksheet = {c["name"].lower() for c in p["safety"].get("chemicals") or []}
+    for e in review:
+        if "worksheet" in e["in_samples"] and not p["safety"]["answers"].get("additional_chemicals"):
+            r.add("ERROR", "safety.answers.additional_chemicals", f"{e['chemical']} is reviewed as a chemical brought besides the samples, but the answer is not yes")
+    for c in p["safety"].get("chemicals") or []:
+        tag = f"safety.chemicals[{c['name']}]"
+        if not c.get("hazards"):
+            r.add("MISSING", f"{tag}.hazards", "hazard classes of this chemical, or None, from its safety data sheet")
+        if "Other" in (c.get("hazards") or []) and blank(c.get("hazard_other")):
+            r.add("MISSING", f"{tag}.hazard_other", "the form asks which hazard 'Other' is")
+        if "Other Controls" in (c.get("ppe") or []) and blank(c.get("ppe_other")):
+            r.add("MISSING", f"{tag}.ppe_other", "the form asks which controls 'Other Controls' are")
+    for s in samples:
+        c = s.get("contrast") or {}
+        if s["role"] == "sample" and c.get("sld_scatterer") is not None and blank(c.get("sources")):
+            r.add("NOTE", f"samples[{s['short_name']}].contrast.sources", "say where the formulas and densities behind the SLDs came from")
+
+
 def validate(proposal):
     r = Report()
     for message in check_schema(proposal, load_json(SCHEMA)):
@@ -326,6 +419,7 @@ def validate(proposal):
     if r.count("ERROR"):
         return r
     check_completeness(proposal, r)
+    check_safety(proposal, r)
     check_consistency(proposal, r)
     return r
 

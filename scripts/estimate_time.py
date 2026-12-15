@@ -117,6 +117,14 @@ def estimate(proposal, power_mw=None):
     counting = (total["scattering_pc"] + total["transmission_pc"] + cal["pc"]) / pc_per_hour
     overhead = sum(r["overhead_hours"] for r in rows) + cal["config_changes"] * over["configuration_change_min"] / 60.0
     hours = counting + overhead + extra + over["buffer_hours"]
+    # beamtime is given in whole days: a plan a few hours over a day, or one that leaves much of its last day empty, is reshaped
+    whole, past = int(hours // 24), hours - 24 * int(hours // 24)
+    if whole >= 1 and 0.05 < past <= 6:
+        notes.add(f"{hours:.1f} h is {past:.1f} h more than {whole} day(s). Beamtime is given in whole days: trim {past:.1f} h and request "
+                  f"{whole} day(s), or add measurements that use day {whole + 1} fully")
+    elif 24 - past >= 8 and past > 0.05:
+        notes.add(f"{hours:.1f} h leaves {24 - past:.1f} h of day {whole + 1} unused. Beamtime is given in whole days: add measurements "
+                  f"that use it (statistics, more samples, a condition)" + (f", or trim {past:.1f} h and request {whole} day(s)" if whole else ""))
     return {
         "generated_by": "estimate_time.py",
         "power_mw": power,

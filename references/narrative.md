@@ -15,7 +15,7 @@ The sections and rules are those of the template IPTS offers.
 | Choice of Instrument | why this instrument; alternative instruments if time cannot be awarded | the Q range needed with the length scales, the configurations that give it, the sample environment, and the neutron contrast (SLDs of the components and the solvent). The alternative named here must match the form's answer |
 | Experiment Plan | "State clearly and exactly the research tasks. Provide an estimate of the number and quality of the samples, and the expected measurement time needed for each." | the samples in numbers (compositions, concentrations, temperatures as lists), cells and path lengths, backgrounds, the counting basis, the time table, and the days as their sum |
 | Data Analysis and Scientific Outcomes | one to three sentences on methods; how the results advance the field | the model to be fitted and what parameter answers the question |
-| Safety Considerations | precautions and controls | consistent with the Safety page of the form |
+| Safety Considerations | precautions and controls | every hazardous chemical by name with its hazard classes and the control (hood, gloves, sealed cells, amounts), as the hazard review found them; consistent with the Safety page of the form |
 | References | | only references that were checked |
 
 Writing:
