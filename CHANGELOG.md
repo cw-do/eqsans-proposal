@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (December 2026)
+
+- README: prompts to paste into Claude Code, Codex or another agent so that it installs or
+  updates the skill itself.
+
 ## 0.2.0 (December 2026)
 
 The hazard review.

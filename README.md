@@ -52,6 +52,39 @@ time table.
 Python 3.9 or newer is needed (standard library only). Writing the PDF needs Microsoft Edge or
 Google Chrome; without one you get the HTML and print it yourself.
 
+**Ask your agent to install it**
+
+The quickest way: paste one of these into a session of your agent.
+
+Claude Code:
+
+```
+Install the eqsans-proposal skill for me. Clone https://github.com/cw-do/eqsans-proposal into my
+personal skills folder (~/.claude/skills/eqsans-proposal; on Windows
+%USERPROFILE%\.claude\skills\eqsans-proposal). If the folder already exists, run git pull in it
+instead. Then check that Python 3.9 or newer is available, run
+python scripts/validate.py examples/micelle_temperature/proposal.json in that folder, and tell me
+whether it ends with "RESULT: complete". Tell me to start a new session to use the skill.
+```
+
+Codex, or any other agent that reads `AGENTS.md`:
+
+```
+Install the eqsans-proposal skill for me. Clone https://github.com/cw-do/eqsans-proposal into
+~/skills/eqsans-proposal (if it already exists, run git pull in it instead). Then add this line to
+my global AGENTS.md (for Codex: ~/.codex/AGENTS.md), unless it is already there:
+"For anything about a beamtime proposal for the EQ-SANS instrument, read
+~/skills/eqsans-proposal/SKILL.md and follow it."
+Check that Python 3.9 or newer is available, run
+python scripts/validate.py examples/micelle_temperature/proposal.json in the cloned folder, and
+tell me whether it ends with "RESULT: complete".
+```
+
+To update later, say: "Update the eqsans-proposal skill: run git pull in its folder and tell me
+what changed, from CHANGELOG.md."
+
+Or do it by hand:
+
 **Claude Code**
 
 ```
